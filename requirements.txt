@@ -1,0 +1,16 @@
+aiogram>=3.0.0
+fastapi
+uvicorn
+python-dotenv
+langchain
+langchain-community
+langchain-openai
+langchain-huggingface
+faiss-cpu
+google-api-python-client
+google-auth-httplib2
+google-auth-oauthlib
+aiohttp
+pdfplumber
+docx2txt
+sentence-transformers
