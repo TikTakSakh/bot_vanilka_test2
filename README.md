@@ -140,3 +140,31 @@ journalctl -u tg_bot -f
 ### Troubleshooting
 - **Bot keeps stopping?** Check logs: `journalctl -u tg_bot -n 50`.
 - **Permission errors?** Ensure `User` in service file matches owner of files (e.g., `root`).
+
+## PM2 Deployment (Alternative)
+
+If you prefer `pm2` (Node.js Process Manager) over systemd:
+
+1. **Install PM2 globally:**
+   ```bash
+   npm install pm2 -g
+   ```
+
+2. **Configure:**
+   An `ecosystem.config.js` file is included in the project. It is configured to use the `.venv` python interpreter.
+   Ensure you are in the project directory (`/opt/tg_bot`).
+
+3. **Start:**
+   ```bash
+   pm2 start ecosystem.config.js
+   ```
+
+4. **Monitor:**
+   ```bash
+   pm2 logs tg-bot
+   pm2 status
+   ```
+
+**Common PM2 Issues:**
+- **ModuleNotFound**: Usually means PM2 is using the system python instead of your venv. The provided `ecosystem.config.js` sets `interpreter: "./.venv/bin/python3"` to fix this.
+- **No Logs**: Python buffers output. The config sets `PYTHONUNBUFFERED: "1"` to fix this.
