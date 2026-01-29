@@ -17,14 +17,18 @@ async def command_start_handler(message: Message) -> None:
     from config import config
     from aiogram.types import MenuButtonWebApp, WebAppInfo
     
-    if config.MINI_APP_URL:
-        await message.bot.set_chat_menu_button(
-            chat_id=message.chat.id,
-            menu_button=MenuButtonWebApp(
-                text="🛒",
-                web_app=WebAppInfo(url=config.MINI_APP_URL)
+    try:
+        if config.MINI_APP_URL:
+            await message.bot.set_chat_menu_button(
+                chat_id=message.chat.id,
+                menu_button=MenuButtonWebApp(
+                    text="🛒",
+                    web_app=WebAppInfo(url=config.MINI_APP_URL)
+                )
             )
-        )
+    except Exception as e:
+        import logging
+        logging.error(f"Failed to set menu button: {e}")
     await message.answer("Привет! Я администратор магазина 'Ванилька'. Чем могу помочь?")
 
 @router.message(Command("pay"))

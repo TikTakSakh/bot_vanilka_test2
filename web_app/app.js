@@ -120,7 +120,7 @@ orderButton.addEventListener('click', () => {
         // Explicitly close the app
         setTimeout(() => {
             tg.close();
-        }, 100);
+        }, 1000);
 
     } catch (error) {
         alert("Error sending data: " + error.message);
