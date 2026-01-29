@@ -5,9 +5,9 @@ tg.expand();
 
 // Product data - 6 products for the cake shop
 const products = [
-    { id: 1, name: 'Бенто-торт Классик', price: 1500, emoji: '🎂', quantity: 0 },
-    { id: 2, name: 'Бенто-торт Шоколад', price: 1600, emoji: '🍫', quantity: 0 },
-    { id: 3, name: 'Бенто-торт Ягодный', price: 1700, emoji: '🍓', quantity: 0 },
+    { id: 1, name: 'Классик', price: 1500, emoji: '🎂', quantity: 0 },
+    { id: 2, name: 'Шоколад', price: 1600, emoji: '🍫', quantity: 0 },
+    { id: 3, name: 'Ягодный', price: 1700, emoji: '🍓', quantity: 0 },
     { id: 4, name: 'Капкейки (6 шт)', price: 900, emoji: '🧁', quantity: 0 },
     { id: 5, name: 'Макаронс (12 шт)', price: 1200, emoji: '🍪', quantity: 0 },
     { id: 6, name: 'Эклеры (4 шт)', price: 800, emoji: '🥐', quantity: 0 }
