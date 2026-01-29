@@ -104,17 +104,27 @@ orderButton.addEventListener('click', () => {
     orderMessage += `\n💰 Итого: ${totalPrice} ₽`;
 
     // Send data to bot
-    tg.sendData(JSON.stringify({
-        type: 'order',
-        items: orderedItems.map(p => ({
-            id: p.id,
-            name: p.name,
-            quantity: p.quantity,
-            price: p.price
-        })),
-        total: totalPrice,
-        message: orderMessage
-    }));
+    try {
+        tg.sendData(JSON.stringify({
+            type: 'order',
+            items: orderedItems.map(p => ({
+                id: p.id,
+                name: p.name,
+                quantity: p.quantity,
+                price: p.price
+            })),
+            total: totalPrice,
+            message: orderMessage
+        }));
+
+        // Explicitly close the app
+        setTimeout(() => {
+            tg.close();
+        }, 100);
+
+    } catch (error) {
+        alert("Error sending data: " + error.message);
+    }
 });
 
 // Initialize
