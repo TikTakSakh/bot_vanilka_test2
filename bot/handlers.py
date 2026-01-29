@@ -25,7 +25,7 @@ async def command_start_handler(message: Message) -> None:
                 web_app=WebAppInfo(url=config.MINI_APP_URL)
             )
         )
-    await message.answer("Привет! Я администратор магазина 'Ванилька'. Чем могу помочь? \n(Кнопка меню должна появиться внизу 👇)")
+    await message.answer("Привет! Я администратор магазина 'Ванилька'. Чем могу помочь?")
 
 @router.message(Command("pay"))
 async def cmd_pay(message: Message):
@@ -90,6 +90,7 @@ async def voice_message_handler(message: Message):
 @router.message(F.web_app_data)
 async def web_app_data_handler(message: Message):
     """Handle data from Telegram Mini App"""
+    logging.info(f"DEBUG: Received web_app_data: {message.web_app_data.data}")
     try:
         data = json.loads(message.web_app_data.data)
         
