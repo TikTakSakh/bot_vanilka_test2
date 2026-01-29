@@ -31,5 +31,8 @@ class Config:
 
     # FAISS Index Path
     FAISS_INDEX_PATH = "faiss_index"
+    
+    # Mini App URL (must be HTTPS)
+    MINI_APP_URL = os.getenv("MINI_APP_URL")
 
 config = Config()

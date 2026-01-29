@@ -1,4 +1,6 @@
 
+import json
+import os
 from aiogram import Router, types, F
 from aiogram.filters import Command, CommandStart, StateFilter
 from aiogram.types import Message
@@ -9,11 +11,21 @@ router = Router()
 
 from services.rag_service import rag_service
 from services.transcription_service import transcription_service
-import os
 
 @router.message(CommandStart())
 async def command_start_handler(message: Message) -> None:
-    await message.answer("Привет! Я администратор магазина 'Ванилька'. Чем могу помочь?")
+    from config import config
+    from aiogram.types import MenuButtonWebApp, WebAppInfo
+    
+    if config.MINI_APP_URL:
+        await message.bot.set_chat_menu_button(
+            chat_id=message.chat.id,
+            menu_button=MenuButtonWebApp(
+                text="🛒",
+                web_app=WebAppInfo(url=config.MINI_APP_URL)
+            )
+        )
+    await message.answer("Привет! Я администратор магазина 'Ванилька'. Чем могу помочь? \n(Кнопка меню должна появиться внизу 👇)")
 
 @router.message(Command("pay"))
 async def cmd_pay(message: Message):
@@ -74,3 +86,18 @@ async def voice_message_handler(message: Message):
         # Cleanup
         if os.path.exists(temp_file_name):
             os.remove(temp_file_name)
+
+@router.message(F.web_app_data)
+async def web_app_data_handler(message: Message):
+    """Handle data from Telegram Mini App"""
+    try:
+        data = json.loads(message.web_app_data.data)
+        
+        if data.get('type') == 'order':
+            order_message = data.get('message', 'Заказ получен!')
+            await message.answer(order_message)
+    except json.JSONDecodeError:
+        await message.answer("Ошибка при обработке заказа. Попробуйте ещё раз.")
+    except Exception as e:
+        await message.answer(f"Произошла ошибка: {e}")
+

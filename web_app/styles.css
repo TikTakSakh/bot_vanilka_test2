@@ -6,7 +6,7 @@
 
 :root {
     --tg-theme-bg-color: #1a1a2e;
-    --tg-theme-text-color: #ffffff;
+    --tg-theme-text-color: #ff6b9d;
     --tg-theme-hint-color: #a0a0a0;
     --tg-theme-button-color: #ff6b9d;
     --tg-theme-button-text-color: #ffffff;
@@ -76,7 +76,7 @@ body {
 .product-emoji {
     font-size: 48px;
     margin-bottom: 12px;
-    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
 }
 
 .product-name {
@@ -84,7 +84,10 @@ body {
     font-weight: 600;
     text-align: center;
     margin-bottom: 6px;
-    color: var(--tg-theme-text-color);
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
 }
 
 .product-price {
@@ -188,8 +191,15 @@ body {
 }
 
 @keyframes pulse {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.05); }
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
 }
 
 .order-button:not(:disabled) {

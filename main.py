@@ -28,19 +28,34 @@ async def main():
     # Startup event
     await rag_service.refresh_knowledge_base() 
     
-    # Set Menu Commands
-    from aiogram.types import BotCommand
-    commands = [
-        BotCommand(command="pay", description="💳 Оплата"),
-        BotCommand(command="inscription", description="✍️ Надпись на торте")
-    ]
-    await bot.set_my_commands(commands)
+    # Set Menu Button to open Mini App
+    from aiogram.types import MenuButtonWebApp, WebAppInfo
+    
+    # URL должен быть HTTPS. Для локальной разработки используй ngrok или GitHub Pages
+    MINI_APP_URL = config.MINI_APP_URL
+    logging.info(f"DEBUG: MINI_APP_URL read from config: '{MINI_APP_URL}'")
+    
+    if MINI_APP_URL:
+        menu_button = MenuButtonWebApp(
+            text="🛒",
+            web_app=WebAppInfo(url=MINI_APP_URL)
+        )
+        await bot.set_chat_menu_button(menu_button=menu_button)
+        logging.info(f"Menu button set to Mini App: {MINI_APP_URL}")
+    else:
+        logging.warning("MINI_APP_URL not set, menu button not configured")
 
     await bot.delete_webhook(drop_pending_updates=True)
-    await dp.start_polling(bot)
+    logging.info("🤖 Bot is starting polling...")
+    try:
+        await dp.start_polling(bot, polling_timeout=60, handle_signals=False)
+    except Exception as e:
+        logging.error(f"Polling error: {e}")
 
 if __name__ == "__main__":
     try:
+        if sys.platform == 'win32':
+            asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
         asyncio.run(main())
     except KeyboardInterrupt:
         print("Exit")
