@@ -94,8 +94,24 @@ async def web_app_data_handler(message: Message):
         data = json.loads(message.web_app_data.data)
         
         if data.get('type') == 'order':
-            order_message = data.get('message', 'Заказ получен!')
-            await message.answer(order_message)
+            items = data.get('items', [])
+            total_price = data.get('total', 0)
+            
+            # Formating the message
+            text_lines = ["🛒 <b>Новый заказ:</b>\n"]
+            for item in items:
+                name = item.get('name', 'Товар')
+                qty = item.get('quantity', 1)
+                price = item.get('price', 0)
+                item_total = qty * price
+                text_lines.append(f"▫️ {name} x{qty} — {item_total} ₽")
+            
+            text_lines.append(f"\n💰 <b>Итого: {total_price} ₽</b>")
+            text_lines.append("\n✅ <i>Ваш заказ успешно отправлен в работу</i>")
+            
+            response_text = "\n".join(text_lines)
+            
+            await message.answer(response_text)
     except json.JSONDecodeError:
         await message.answer("Ошибка при обработке заказа. Попробуйте ещё раз.")
     except Exception as e:
