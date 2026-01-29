@@ -1,6 +1,7 @@
 
 import json
 import os
+import logging
 from aiogram import Router, types, F
 from aiogram.filters import Command, CommandStart, StateFilter
 from aiogram.types import Message
@@ -15,8 +16,9 @@ from services.transcription_service import transcription_service
 @router.message(CommandStart())
 async def command_start_handler(message: Message) -> None:
     from config import config
-    from aiogram.types import MenuButtonWebApp, WebAppInfo
-    
+    from aiogram.types import MenuButtonWebApp, WebAppInfo, ReplyKeyboardMarkup, KeyboardButton, WebAppInfo
+
+    # 1. Main Menu Button (persistent)
     try:
         if config.MINI_APP_URL:
             await message.bot.set_chat_menu_button(
@@ -29,7 +31,16 @@ async def command_start_handler(message: Message) -> None:
     except Exception as e:
         import logging
         logging.error(f"Failed to set menu button: {e}")
-    await message.answer("Привет! Я администратор магазина 'Ванилька'. Чем могу помочь?")
+    
+    # 2. ALSO send a Reply Keyboard button (Testing fallback)
+    kb = None
+    if config.MINI_APP_URL:
+        kb = ReplyKeyboardMarkup(
+            keyboard=[[KeyboardButton(text="🛒 Открыть каталог", web_app=WebAppInfo(url=config.MINI_APP_URL))]],
+            resize_keyboard=True
+        )
+
+    await message.answer("Привет! Открой каталог через кнопку внизу или через меню.", reply_markup=kb)
 
 @router.message(Command("pay"))
 async def cmd_pay(message: Message):
